@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Un recordatorio para ti princesa ⭐</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #000000;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+    position: relative;
+    color: white;
+}
+
+/* FONDO ESPACIAL */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 35%, #17130a 0%, transparent 40%),
+        radial-gradient(circle at 20% 80%, #101020 0%, transparent 40%);
+    z-index: -2;
+}
+
+/* ESTRELLITAS DEL FONDO */
+
+.fondo-estrellas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.fondo-estrellas span {
+    position: absolute;
+    color: white;
+    animation: parpadeo 3s infinite alternate;
+    text-shadow: 0 0 10px white;
+}
+
+@keyframes parpadeo {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* ESTRELLA CENTRAL */
+
+.estrella {
+    font-size: clamp(150px, 38vw, 230px);
+    display: inline-block;
+    line-height: 1;
+    margin-bottom: 15px;
+
+    color: #ffd700;
+
+    filter:
+        drop-shadow(0 0 10px #fff5a0)
+        drop-shadow(0 0 25px #ffcc00)
+        drop-shadow(0 0 55px #ffaa00)
+        drop-shadow(0 0 90px #ff9900);
+
+    animation: estrellaBrillante 3s ease-in-out infinite;
+}
+
+@keyframes estrellaBrillante {
+
+    0%, 100% {
+        transform: scale(1) rotate(-5deg);
+        filter:
+            drop-shadow(0 0 10px #fff5a0)
+            drop-shadow(0 0 25px #ffcc00)
+            drop-shadow(0 0 55px #ffaa00);
+    }
+
+    50% {
+        transform: scale(1.12) rotate(5deg);
+        filter:
+            drop-shadow(0 0 20px white)
+            drop-shadow(0 0 45px #ffdd00)
+            drop-shadow(0 0 85px #ffaa00)
+            drop-shadow(0 0 120px #ff9900);
+    }
+}
+
+/* TITULO */
+
+.titulo {
+    color: #ffe9a6;
+    font-size: clamp(22px, 5vw, 30px);
+    margin: 15px 0 35px;
+
+    text-shadow:
+        0 0 10px #ffcc00,
+        0 0 20px #ff9900;
+}
+
+/* SOBRE */
+
+.sobre {
+    width: min(85vw, 360px);
+    height: 230px;
+    margin: auto;
+
+    background: linear-gradient(
+        145deg,
+        #171717,
+        #29200c,
+        #111111
+    );
+
+    border: 1px solid #d4a72c;
+    border-radius: 12px;
+
+    position: relative;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px #d4a72c55,
+        0 0 35px #ffcc0022,
+        inset 0 0 20px #ffcc0011;
+
+    transition: transform 0.4s;
+}
+
+.sobre:hover {
+    transform: scale(1.04);
+    box-shadow:
+        0 0 25px #ffd70088,
+        0 0 50px #ffcc0044;
+}
+
+/* TAPA DEL SOBRE */
+
+.tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #44330d,
+        #b68b24,
+        #6e4e0c
+    );
+
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+    transform-origin: top;
+    transition: transform 1s;
+    z-index: 3;
+}
+
+/* ESTRELLA DEL SOBRE */
+
+.corazon {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 55px;
+    z-index: 4;
+
+    filter: drop-shadow(0 0 12px gold);
+}
+
+/* TEXTO DEL SOBRE */
+
+.texto-sobre {
+    position: absolute;
+    bottom: 18px;
+    width: 100%;
+
+    color: #ffe9a6;
+    font-size: 21px;
+    font-weight: bold;
+
+    z-index: 5;
+    text-shadow: 0 0 10px #ffcc00;
+}
+
+/* CARTA */
+
+.carta {
+    position: absolute;
+
+    width: 90%;
+    height: 90%;
+
+    background: linear-gradient(
+        145deg,
+        #171717,
+        #0b0b0b
+    );
+
+    border: 1px solid #c9a23b;
+    left: 5%;
+    top: 5%;
+
+    border-radius: 10px;
+    padding: 20px;
+
+    overflow-y: auto;
+
+    transition: transform 1.2s, opacity 1s;
+
+    opacity: 0;
+    z-index: 2;
+
+    color: #f5e8c5;
+
+    box-shadow:
+        0 0 20px #ffcc0033,
+        inset 0 0 15px #ffcc0011;
+}
+
+/* SOBRE ABIERTO */
+
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+.sobre.abierto .corazon,
+.sobre.abierto .texto-sobre {
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.sobre.abierto .carta {
+    opacity: 1;
+    transform: translateY(-165px);
+    z-index: 6;
+}
+
+/* TITULO DE LA CARTA */
+
+.carta h2 {
+    color: #ffd76a;
+    font-size: 25px;
+    margin-bottom: 18px;
+
+    text-shadow: 0 0 12px #ffcc00;
+}
+
+/* PARRAFOS */
+
+.carta p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #f1e8d5;
+}
+
+/* FIRMA */
+
+.firma {
+    font-size: 20px;
+    color: #ffd76a;
+    margin-top: 20px;
+    text-shadow: 0 0 10px #ffcc00;
+}
+
+/* INSTRUCCION */
+
+.instruccion {
+    margin-top: 30px;
+    color: #e9d69c;
+    font-size: 18px;
+
+    text-shadow:
+        0 0 10px #ffcc00;
+}
+
+/* ESTRELLAS FLOTANTES */
+
+.estrella-flotante {
+    position: fixed;
+    bottom: -30px;
+
+    color: #ffe36e;
+    font-size: 25px;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ffcc00,
+        0 0 35px #ff9900;
+
+    animation: flotar 6s linear forwards;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes flotar {
+
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* BARRA DE LA CARTA */
+
+.carta::-webkit-scrollbar {
+    width: 5px;
+}
+
+.carta::-webkit-scrollbar-thumb {
+    background: #c9a23b;
+    border-radius: 10px;
+}
+
+/* CELULARES */
+
+@media(max-width: 400px) {
+
+    .sobre {
+        height: 210px;
+    }
+
+    .sobre.abierto .carta {
+        transform: translateY(-145px);
+    }
+
+    .carta {
+        padding: 13px;
+    }
+
+    .carta p {
+        font-size: 15px;
+    }
+
+    .estrella {
+        font-size: 165px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ESTRELLAS DEL CIELO -->
+
+<div class="fondo-estrellas" id="fondoEstrellas"></div>
+
+<div class="contenedor">
+
+    <!-- ESTRELLA PRINCIPAL -->
+
+    <div class="estrella">★</div>
+
+    <h1 class="titulo">
+        Quise poder recordarte algo de una forma distinta ✨
+    </h1>
+
+    <!-- SOBRE -->
+
+    <div class="sobre" id="sobre" onclick="abrirCarta()">
+
+        <div class="tapa"></div>
+
+        <div class="corazon">★</div>
+
+        <div class="texto-sobre">
+            Para ti mi chaparra...
+        </div>
+
+        <!-- CARTA -->
+
+        <div class="carta">
+
+            <h2>✦ NAYBI ✦</h2>
+
+            <p>
+                Te admiro.... por la gran mujer y la gran profesional que eres.
+                te admiro por tu valentía, por tu energía tan bonita, por tu gran corazón,
+                por tu forma de ser y tu forma de pensar.
+            </p>
+
+            <p>
+                Me siento orgulloso de poder verte y saber que te estás esforzando,
+                por tu optimismo para enfrentar las cosas y dejar tus miedos a un lado.
+                Me gusta saber que eres una mujer que quiere superarse, que quiere
+                aprender algo nuevo, y ser mejor cada día.
+
+                Este es un pequeño recordatorio de que nadie es perfecto, que todo cuesta
+                muchos errores cometidos, pero que cada vez que nos caemos es porque
+                algo mejor se avecina y eso nos vuelve más sabios.
+            </p>
+
+            <p>
+                Yo creo en ti, creo en cada paso que das, creo en cada una de las metas
+                que tienes, en cada esfuerzo, en cada levantada y cada desvelada,
+                en cada momento de debilidad, en cada frustración, porque sé que todo
+                eso te hace más fuerte y descubres que eres capaz de hacer muchas cosas
+                que podrías sentir que no eres capaz de lograr, pero al final lo haces
+                y eso te hace sentir más orgullosa de ti misma y te da la confianza
+                para intentarlo una y otra vez.
+            </p>
+
+            <p>
+                Gracias por dejarme compartir estos momentos contigo, de poder admirarte
+                cada día, de poder decirte lo bonita que estás, lo inteligente que te me haces,
+                de sentirme feliz por saber que estás dando lo mejor de ti,
+                en no dejar que te rindas porque confío en tu capacidad para poder lograrlo.
+            </p>
+
+            <p>
+                Me gustas por tu forma de ser, por esa mirada tan bonita que tienes,
+                por tu carisma y tu optimismo, por motivarme y por contagiarme esa buena
+                vibra que tienes.
+
+                Eres una estrella, que cuando llega a la vida de las personas las iluminas
+                por ese brillo que tienes, como te lo dije una vez, es como si lo tuvieras
+                alrededor de ti.
+                
+                Jamás te rindas, no dejes de creer en ti, porque aqui tienes a tu fan #1 que cree y creerá en ti
+            </p>
+
+            <div class="firma">
+                Te amo Naybi ✨
+                <br>
+                -G
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="instruccion" id="instruccion">
+        Toca el sobre para que veas el recordatorio ✨
+    </p>
+
+</div>
+
+<script>
+
+/* ABRIR Y CERRAR CARTA */
+
+function abrirCarta() {
+
+    const sobre = document.getElementById("sobre");
+
+    sobre.classList.toggle("abierto");
+
+    document.getElementById("instruccion").textContent =
+        sobre.classList.contains("abierto")
+        ? "Espero que te guste ✨"
+        : "Toca el sobre para que veas el recordatorio ✨";
+}
+
+/* ESTRELLAS FIJAS DEL FONDO */
+
+const fondo = document.getElementById("fondoEstrellas");
+
+for (let i = 0; i < 65; i++) {
+
+    const estrella = document.createElement("span");
+
+    estrella.textContent = Math.random() > 0.5 ? "✦" : "✧";
+
+    estrella.style.left = Math.random() * 100 + "vw";
+    estrella.style.top = Math.random() * 100 + "vh";
+
+    estrella.style.fontSize =
+        (Math.random() * 10 + 5) + "px";
+
+    estrella.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    estrella.style.animationDuration =
+        (Math.random() * 3 + 2) + "s";
+
+    fondo.appendChild(estrella);
+}
+
+/* ESTRELLAS FLOTANTES */
+
+setInterval(() => {
+
+    const estrella = document.createElement("div");
+
+    estrella.className = "estrella-flotante";
+
+    const simbolos = ["✦", "✧", "★", "⋆"];
+
+    estrella.textContent =
+        simbolos[Math.floor(Math.random() * simbolos.length)];
+
+    estrella.style.left = Math.random() * 100 + "vw";
+
+    estrella.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+    estrella.style.animationDuration =
+        (Math.random() * 3 + 5) + "s";
+
+    document.body.appendChild(estrella);
+
+    setTimeout(() => {
+        estrella.remove();
+    }, 8000);
+
+}, 500);
+
+</script>
+
+</body>
+</html>
